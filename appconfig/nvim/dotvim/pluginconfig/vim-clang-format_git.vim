@@ -2,8 +2,10 @@
 " https://clangformat.com/
 " let g:clang_format#style_options = {
 
+let g:clang_format#detect_style_file = 1
+
 let g:clang_format_tomas = {
-      \ 'Standard' : 'C++11',
+      \ 'Standard' : 'c++20',
       \ 'AccessModifierOffset' : -2,
       \ 'ColumnLimit' : 160,
       \ 'MaxEmptyLinesToKeep' : 2,
@@ -38,7 +40,7 @@ let g:clang_format_tomas = {
       \ 'AlignConsecutiveDeclarations' : 'true' }
 
 let g:clang_format_matous = {
-      \ 'Standard' : 'C++11',
+      \ 'Standard' : 'c++20',
       \ 'AccessModifierOffset' : -2,
       \ 'ColumnLimit' : 160,
       \ 'MaxEmptyLinesToKeep' : 2,
@@ -75,7 +77,7 @@ let g:clang_format_matous = {
       \ }
 
 let g:clang_format_petr = {
-      \ 'Standard' : 'C++11',
+      \ 'Standard' : 'c++20',
       \ 'AccessModifierOffset' : -2,
       \ 'ColumnLimit' : 180,
       \ 'MaxEmptyLinesToKeep' : 3,
@@ -107,13 +109,13 @@ let g:clang_format_petr = {
       \   },
       \ 'AlignConsecutiveDeclarations' : 'false' }
 
-function! SetMatousFormat()
-let g:clang_format#style_options = g:clang_format_matous
-endfunc
+" function! SetMatousFormat()
+" let g:clang_format#style_options = g:clang_format_matous
+" endfunc
 
-function! SetPetrFormat()
-let g:clang_format#style_options = g:clang_format_petr
-endfunc
+" function! SetPetrFormat()
+" let g:clang_format#style_options = g:clang_format_petr
+" endfunc
 
 function! SetTomasFormat()
 let g:clang_format#style_options = g:clang_format_tomas
