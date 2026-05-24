@@ -60,6 +60,13 @@ markup=none
 # interval=600
 # separator=true
 
+# [performance]
+# command=~/.i3/cpu_mode.sh
+# # color=#000000 # EPIGEN_ADD_LINE_COLORSCHEME_LIGHT
+# color=#ffffff # EPIGEN_DEL_LINE_COLORSCHEME_LIGHT
+# interval=10
+# separator=true
+
 # [bibliography]
 # command=~/git/bibliography/save_and_update.sh
 # # color=#000000 # EPIGEN_ADD_LINE_COLORSCHEME_LIGHT
