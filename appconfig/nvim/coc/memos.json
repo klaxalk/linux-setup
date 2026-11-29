@@ -42,9 +42,9 @@
         "updateTime": 1741349646826
       },
       "https://json.schemastore.org/compile-commands.json": {
-        "etag": "W/\"6854767d-81f\"",
+        "etag": "W/\"6a249300-81f\"",
         "fileName": "d39aec69debdd6d26331e1de0cfddea3.schema.json",
-        "updateTime": 1750415878698
+        "updateTime": 1780863577622
       },
       "https://schema.freqtrade.io/schema.json": {
         "etag": "W/\"6940574d-c9ae\"",
