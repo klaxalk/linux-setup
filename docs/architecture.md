@@ -39,6 +39,7 @@ linux-setup/
 | `fonts-powerline` | patched powerline fonts | not in Docker |
 | `i3` | i3, i3blocks, rofi, picom/compton, status scripts | not in Docker |
 | `zsh` | zsh, oh-my-zsh, syntax highlighting, `~/.zshrc` template | not in Docker |
+| `vimiv` | vimiv image viewer (GTK), built from the submodule into a venv in `/opt/vimiv` | not in Docker |
 | `grub-customizer`, `pdfpc`, `multimedia`, `zathura`, `latex`, `keyboard` | desktop extras | not in Docker |
 | `bash` | `dotbashrc_git`, sourced from `~/.bashrc` | via `install.sh` directly |
 | `firefox`, `gitman`, `papis`, `picom`, `clangd` | configs or installers not called from `install.sh` | manual |
@@ -60,7 +61,7 @@ Environment variables the setup relies on:
 
 ## Submodules
 
-`submodules/` holds pinned upstream projects. `install.sh` runs `git submodule update --init --recursive` (shallow in Docker mode). The important one is `profile_manager` (which bundles `epigen`); others are built or linked by the per-app installers (tmux, ranger, fzf, i3-layout-manager, vim-plug, ...). Change a submodule by bumping its commit, not by editing files inside it.
+`submodules/` holds pinned upstream projects. `install.sh` runs `git submodule update --init --recursive` (shallow in Docker mode). The important one is `profile_manager` (which bundles `epigen`); others are built or linked by the per-app installers (ranger, i3blocks, i3-layout-manager, vim-plug, vimiv, ...), sometimes only through a symlink (e.g. `appconfig/nvim/dotvim/autoload/plug.vim`). Change a submodule by bumping its commit, not by editing files inside it.
 
 ## CI and Docker
 

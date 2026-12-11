@@ -18,7 +18,7 @@ User-facing usage notes (keybindings, workflows) are in `wiki/`.
 - `appconfig/shell/commons.sh_git`: shared bash/zsh aliases and functions, including a `git()` wrapper.
 - `appconfig/profile_manager/file_list.txt`: list of profile-managed files (source, destination, comment style).
 - `scripts/`: helper scripts, symlinked to `~/.scripts`. Many are per-person monitor/arandr setups.
-- `submodules/`: third-party tools (profile_manager, tmux, vim-plug, fzf, ranger, ...). Not edited here.
+- `submodules/`: third-party tools (profile_manager, vim-plug, ranger, i3blocks, vimiv, ...). Not edited here.
 - `miscellaneous/`: wallpapers, arandr layouts, one-off utilities.
 - `Dockerfile`: builds a test image by running `install.sh --unattended --docker` (local use only; there is no Docker CI).
 - There are no GitHub Actions workflows on this branch.

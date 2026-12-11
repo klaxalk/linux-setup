@@ -93,6 +93,9 @@ bash $APPCONFIG_PATH/vim-stream/install.sh $subinstall_params
 # install ZATHURA
 ! $docker && bash $APPCONFIG_PATH/zathura/install.sh $subinstall_params
 
+# install VIMIV image viewer
+! $docker && bash $APPCONFIG_PATH/vimiv/install.sh $subinstall_params
+
 # install LATEX and PDF support
 ! $docker && bash $APPCONFIG_PATH/latex/install.sh $subinstall_params
 
