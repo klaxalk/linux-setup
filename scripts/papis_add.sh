@@ -209,13 +209,12 @@ $VIM_BIN $HEADLESS -nEs -c '%g/issn.*=/s/\d\zs-\ze\d/--' -c "wqa" -- "$BIB"
 ## #}
 
 # Get papis database directory
-PAPIS_DIR=`papis -l papers config dirs | cut -d "\"" -f2` # find dirs specified in papis config, e.g., ["~/git/bibligraphy", "~/Dropbox/papers"] # EPIGEN...
+PAPIS_DIR=`papis -l papers config dir` # library dir from the papis config, e.g., ~/git/bibliography
 if [[ "$PAPIS_DIR" = ~\/* ]]; then PAPIS_DIR="${PAPIS_DIR/#\~/$HOME}"; fi # expand tilde
 
 if [ ! -d "$PAPIS_DIR" ]; then
   echo -e "Could not find path to papis ${COLOR_HIGHLIGHT}papers${STYLE_NONE} database:"
-  echo -e "   ${COLOR_HIGHLIGHT}papis -l papers config dirs${STYLE_NONE}: `papis -l papers config dirs`"
-  echo -e "   ${COLOR_HIGHLIGHT}papis -l papers config dirs | cut -d \" -f2${STYLE_NONE}:" `papis -l papers config dirs | cut -d "\"" -f2`
+  echo -e "   ${COLOR_HIGHLIGHT}papis -l papers config dir${STYLE_NONE}: `papis -l papers config dir`"
   echo -e "   ${COLOR_HIGHLIGHT}\$PAPIS_DIR${STYLE_NONE}: $PAPIS_DIR"
   exit -3
 fi
@@ -235,8 +234,8 @@ else
   # Add to papis under REF keyword
   papis add --batch --from bibtex "$BIB" --folder-name "$REF"
 
-  # Update ref field to REF keyword (force update of `ref`)
-  papis update --force --doc-folder "${PAPIS_DIR}/${REF}" -s ref "$REF"
+  # Update ref field to REF keyword
+  papis update --doc-folder "${PAPIS_DIR}/${REF}" -s ref "$REF"
 
   # Add pdf file
   if [ ! -z "$PDF" ]; then

@@ -10,6 +10,10 @@
 #
 opentool = rifle
 
+# notes (papis edit --notes, ctrl+n in the picker), new notes start from the template
+notes-name = notes.md
+notes-template = ~/.config/papis/notes_template.md
+
 # Use ranger as a file browser, a nice python program
 file-browser = ranger
 
@@ -47,12 +51,20 @@ move_down_key = J
 move_up_key = K
 move_down_while_info_window_active_key = J
 move_up_while_info_window_active_key = K
+edit_notes_key = c-n
 # edit_document_key = enter
 
 # define a lib
 [papers]
-# dirs = ["~/git/bibliography", "~/Dropbox/papers"] # EPIGEN_ADD_LINE_TOMAS EPIGEN_ADD_LINE_AFZAL EPIGEN_ADD_LINE_PAVEL EPIGEN_ADD_LINE_MATEJ EPIGEN_ADD_LINE_VIT
-# dirs = ["~/git/bibliography", "~/papers"] # EPIGEN_ADD_LINE_PETR
+# 'dir' is not evaluated as python like the old 'dirs', so the EPIGEN tags can't share its line
+# EPIGEN_ADD_BLOCK_TOMAS EPIGEN_ADD_BLOCK_AFZAL EPIGEN_ADD_BLOCK_PAVEL EPIGEN_ADD_BLOCK_MATEJ EPIGEN_ADD_BLOCK_VIT {
+# dir = ~/git/bibliography
+# addto-pdf-dir = ~/Dropbox/papers
+# EPIGEN_ADD_BLOCK_TOMAS EPIGEN_ADD_BLOCK_AFZAL EPIGEN_ADD_BLOCK_PAVEL EPIGEN_ADD_BLOCK_MATEJ EPIGEN_ADD_BLOCK_VIT }
+# EPIGEN_ADD_BLOCK_PETR {
+# dir = ~/git/bibliography
+# addto-pdf-dir = ~/papers
+# EPIGEN_ADD_BLOCK_PETR }
 
 extra-bibtex-keys = ["keywords"]
 bibtex-unicode = True
