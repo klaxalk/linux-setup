@@ -50,7 +50,8 @@ while true; do
     cp -r $VIMIV_SRC/. $BUILD_DIR
     rm -rf $BUILD_DIR/.git
     sudo $VIMIV_VENV/bin/pip install --upgrade --no-cache-dir $BUILD_DIR
-    rm -rf $BUILD_DIR
+    # pip running as root leaves root-owned build files in the copy
+    sudo rm -rf $BUILD_DIR
 
     sudo ln -sf $VIMIV_VENV/bin/vimiv /usr/local/bin/vimiv
 
