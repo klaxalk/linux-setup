@@ -123,7 +123,7 @@ bindsym $mod2+l exec --no-startup-id ~/.i3/layout_manager.sh
 bindsym $mod+r mode "resize_mode"
 bindsym $mod+shift+t mode "throughput_mode"
 bindsym $mod+Shift+g mode "gaps_mode"
-bindsym $mod+c mode "mouse_mode"
+# bindsym $mod+c mode "mouse_mode"
 
 # scratchpad
 bindsym $mod+Shift+z move scratchpad
