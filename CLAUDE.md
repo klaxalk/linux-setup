@@ -21,7 +21,7 @@ User-facing usage notes (keybindings, workflows) are in `wiki/`.
 - `submodules/`: third-party tools (profile_manager, tmux, vim-plug, fzf, ranger, ...). Not edited here.
 - `miscellaneous/`: wallpapers, arandr layouts, one-off utilities.
 - `Dockerfile`: builds a test image by running `install.sh --unattended --docker` (local use only; there is no Docker CI).
-- `.github/workflows/focal.yml`: the only workflow left, inherited from the 20.04 line.
+- There are no GitHub Actions workflows on this branch.
 
 ## Rules that matter when editing
 
@@ -36,7 +36,6 @@ User-facing usage notes (keybindings, workflows) are in `wiki/`.
 
 ## Known quirks (don't "fix" silently, mention them)
 
-- `.github/workflows/focal.yml` calls `.ci/install.sh`, which does not exist on this branch.
 - `install.sh.orig` and other `*.orig` files are leftover merge artifacts (gitignored).
 - README still describes Ubuntu 20.04 / i3gaps / athame; parts are out of date for 24.04.
 

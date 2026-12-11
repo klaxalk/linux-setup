@@ -22,7 +22,6 @@ linux-setup/
 ├── wiki/                   # user-facing how-to pages (mirrors the GitHub wiki)
 ├── docs/                   # developer documentation (this folder)
 ├── Dockerfile              # local test image
-├── .github/workflows/      # leftover 20.04 workflow
 ```
 
 ## Applications in `appconfig/`
@@ -65,4 +64,4 @@ Environment variables the setup relies on:
 
 ## CI and Docker
 
-There is no Docker CI on this branch. The `Dockerfile` is for building a test image by hand: it clones the `24.04` branch from GitHub and runs `./install.sh --unattended --docker`, so it tests what is pushed rather than the local working tree. `.github/workflows/focal.yml` is a leftover from the 20.04 line and refers to `.ci/install.sh`, which is not on this branch.
+There is no CI on this branch (no GitHub Actions workflows). The `Dockerfile` is for building a test image by hand: it clones the `24.04` branch from GitHub and runs `./install.sh --unattended --docker`, so it tests what is pushed rather than the local working tree.

@@ -1,9 +1,5 @@
 # klaxalk's Linux environment
 
-|              |       |                                                                                                                                                                       |
-|--------------|-------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 20.04 Docker | AMD64 | [![Focal](https://github.com/klaxalk/linux-setup/actions/workflows/focal.yml/badge.svg)](https://github.com/klaxalk/linux-setup/actions/workflows/focal.yml)          |
-
 ## Summary
 
 This repo contains settings of klaxalk's Linux work environment.
