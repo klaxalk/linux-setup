@@ -20,7 +20,7 @@ In order:
 
 1. `apt-get update`, then initialises all submodules.
 2. Installs base packages (build tools, git, tig, cmake, ssh server, xclip, ...).
-3. Runs each `appconfig/<app>/install.sh` (list in [architecture.md](architecture.md)). Each one asks `Install <app>? [y/n]` and defaults to `y` after 10 seconds.
+3. Runs each `appconfig/<app>/install.sh` (list in [architecture.md](architecture.md)). Each one asks `Install <app>? [y/n]` and takes the default after 10 seconds or on Enter. The default is `y`, except for `latex` and `multimedia`. Without a terminal (e.g. piped or in CI) the defaults are used without asking.
 4. Removes the "if not running interactively, return" block from `~/.bashrc`, so the setup also loads in non-interactive shells.
 5. Appends to `~/.bashrc`, only if not already present:
    - `export GIT_PATH=<parent of repo>`

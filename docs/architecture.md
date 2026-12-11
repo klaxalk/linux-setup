@@ -11,6 +11,7 @@ linux-setup/
 ├── backup_configs.sh       # profile_manager backup:  generated files -> *_git
 ├── backup_and_deploy.sh    # both, in order
 ├── appconfig/              # one folder per application
+│   ├── lib.sh              # shared installer code: error trap, APP_PATH, --unattended, ask()
 │   ├── <app>/install.sh    # installs packages and links configs for <app>
 │   ├── <app>/...           # the app's config files
 │   ├── profile_manager/file_list.txt   # files handled by profile_manager

@@ -12,14 +12,28 @@ Use the `dot` prefix for files that become hidden dotfiles (`dottmux.conf` -> `~
 
 ## 2. Write `install.sh`
 
-Copy the boilerplate from an existing installer such as `appconfig/tmux/install.sh` or `appconfig/zsh/install.sh`. It provides:
+Start from this template:
+
+```bash
+#!/bin/bash
+
+source "$(dirname "$0")/../lib.sh" "$@"
+
+if ask "Install <app>?" y; then
+
+  sudo apt-get -y install <app>
+
+fi
+```
+
+`appconfig/lib.sh` provides:
 
 - `set -e` and the `trap ... ERR` lines that print the failing command;
 - `APP_PATH`, the absolute path of the app folder;
-- `--unattended` handling;
-- a y/n prompt (`default=y`, 10 s timeout, skipped in unattended mode).
+- `--unattended` handling: `$unattended` (0/1) and `$subinstall_params` (to pass on to other installers);
+- `ask "Question?" y|n`, which returns success for *yes*. It takes the default without asking when unattended or when stdin is not a terminal, and also on Enter or after 10 s. Use `n` as the default for big or optional installs (see `latex`, `multimedia`). Further questions inside the body use `ask` too (see the picom question in `appconfig/i3/install.sh`).
 
-Inside the `y` branch:
+Inside the `if ask` block:
 
 - install packages with `sudo apt-get -y install ...`;
 - link configs with `ln -sf $APP_PATH/<file> <target>`, or register them with profile_manager (step 4);

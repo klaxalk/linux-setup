@@ -29,10 +29,10 @@ User-facing usage notes (keybindings, workflows) are in `wiki/`.
 - **Keep `EPIGEN_*` markers intact.** Lines/blocks tagged `EPIGEN_ADD_*` / `EPIGEN_DEL_*` are commented or uncommented per profile. Moving a line out of a tagged block changes which machines get it.
 - **New profile-managed files must be added to `appconfig/profile_manager/file_list.txt`** and the generated file to the app's `.gitignore`.
 - **Installers must stay idempotent.** `install.sh` is meant to be rerun after every `git pull`. Guard every append to `~/.bashrc`/`~/.zshrc` with a `grep ... | wc -l` check, as the existing scripts do.
-- **Installers must work unattended.** Every per-app `install.sh` takes `--unattended` and uses the shared y/n prompt loop with a default of `y` and a 10 s timeout. Copy that boilerplate from an existing script (e.g. `appconfig/tmux/install.sh`).
+- **Installers use `appconfig/lib.sh`.** Every per-app `install.sh` starts with `source "$(dirname "$0")/../lib.sh" "$@"` and wraps its work in `if ask "Install foo?" y; then ... fi`. `lib.sh` provides `set -e` and the error trap, `APP_PATH`, `--unattended` parsing (`$unattended`, `$subinstall_params`) and `ask`, which takes the default when unattended, when stdin is not a terminal, on Enter, or after 10 s. Don't copy prompt loops or flag parsing into installers; extend `lib.sh` instead.
 - **Docker mode** (`--docker`) skips GUI apps (i3, urxvt, fonts, zsh, latex, ...). Anything needing X or a display goes behind `! $docker &&` in `install.sh`.
 - Paths in configs use `$GIT_PATH/linux-setup/...`; `GIT_PATH` is the parent directory of the repo (normally `~/git`), exported into `~/.bashrc` by `install.sh`.
-- Shell scripts are bash with `set -e` and the standard `trap ... ERR` header. Keep that header on new installers.
+- Shell scripts are bash with `set -e` and the standard `trap ... ERR` header (for installers, `lib.sh` sets both).
 
 ## Known quirks (don't "fix" silently, mention them)
 
