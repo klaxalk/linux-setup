@@ -21,7 +21,8 @@ linux-setup/
 ├── miscellaneous/          # wallpapers, arandr layouts, one-off tools
 ├── wiki/                   # user-facing how-to pages (mirrors the GitHub wiki)
 ├── docs/                   # developer documentation (this folder)
-├── Dockerfile, .ci/, .github/workflows/   # CI image build
+├── Dockerfile              # local test image
+├── .github/workflows/      # leftover 20.04 workflow
 ```
 
 ## Applications in `appconfig/`
@@ -62,6 +63,6 @@ Environment variables the setup relies on:
 
 `submodules/` holds pinned upstream projects. `install.sh` runs `git submodule update --init --recursive` (shallow in Docker mode). The important one is `profile_manager` (which bundles `epigen`); others are built or linked by the per-app installers (tmux, ranger, fzf, i3-layout-manager, vim-plug, ...). Change a submodule by bumping its commit, not by editing files inside it.
 
-## CI
+## CI and Docker
 
-`.github/workflows/docker.yml` runs `.ci/docker.sh`, which builds `Dockerfile` and pushes `klaxalk/linux-setup:24.04` to Docker Hub. The Dockerfile clones the `24.04` branch from GitHub and runs `./install.sh --unattended --docker`, so it builds what is pushed rather than the local working tree. `focal.yml` is a leftover from the 20.04 line and refers to `.ci/install.sh`, which is not on this branch.
+There is no Docker CI on this branch. The `Dockerfile` is for building a test image by hand: it clones the `24.04` branch from GitHub and runs `./install.sh --unattended --docker`, so it tests what is pushed rather than the local working tree. `.github/workflows/focal.yml` is a leftover from the 20.04 line and refers to `.ci/install.sh`, which is not on this branch.

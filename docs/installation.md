@@ -58,7 +58,7 @@ docker build . --file Dockerfile --tag linux-setup:24.04
 docker run -it linux-setup:24.04
 ```
 
-The image is based on `ubuntu:24.04`, clones the `24.04` branch from GitHub into `/opt/klaxalk/git/linux-setup` and runs `./install.sh --unattended --docker`. It sets `XDG_CONFIG_HOME=/opt` and `NVIM_APPNAME=nvim-config`. CI publishes it as `klaxalk/linux-setup:24.04`.
+The image is based on `ubuntu:24.04`, clones the `24.04` branch from GitHub into `/opt/klaxalk/git/linux-setup` and runs `./install.sh --unattended --docker`. It sets `XDG_CONFIG_HOME=/opt` and `NVIM_APPNAME=nvim-config`. Nothing builds or publishes it automatically.
 
 ## After installing
 
