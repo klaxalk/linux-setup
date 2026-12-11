@@ -37,7 +37,6 @@ User-facing usage notes (keybindings, workflows) are in `wiki/`.
 ## Known quirks (don't "fix" silently, mention them)
 
 - `install.sh.orig` and other `*.orig` files are leftover merge artifacts (gitignored).
-- README still describes Ubuntu 20.04 / i3gaps / athame; parts are out of date for 24.04.
 
 ## Testing
 

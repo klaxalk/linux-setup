@@ -5,46 +5,53 @@
 This repo contains settings of klaxalk's Linux work environment.
 
 It could be summarized as follows:
-* **Ubuntu 20.04**
-* **i3** (i3gaps) tiling window manager with i3bar and vim-like controls
+* **Ubuntu 24.04**
+* **i3** tiling window manager with i3blocks status bar, rofi launcher and vim-like controls
   * **i3-layout-manager** for saving and loading window layouts
-* **urxvt** terminal emulator with ability to show images (when using the *ranger* file manager)
+  * **picom** compositor
+* **urxvt** terminal emulator
 * **tmux** terminal multiplexer is running all the time
-  * **tmuxinator** for automation of tmux session
+  * **tmuxinator** for automation of tmux sessions
   * vim-compatible key bindings for split switching
-* **vim** is everywhere
-  * pluginized for smooth c++ and ROS development
-  * youcompleteme
-  * UltiSnips
-  * shared clipboards between vim, tmux and OS
-  * Ctrl+P
-  * smooth latex development with vimtex and zathura
+* **neovim** is everywhere
+  * pluginized for smooth C++ and ROS development
+  * **coc.nvim** with **clangd** for completion and code navigation
+  * UltiSnips snippets (via coc-ultisnips)
+  * **telescope.nvim** for fuzzy finding
+  * shared clipboards between neovim, tmux and OS
+  * smooth LaTeX development with vimtex and zathura
   * Tim Pope is the king
-* **athame** gives you vim in the terminal (zsh)
-  * handfull of plugins in terminal: ultisnips, vim-surround, targets.vim, vim-exchange, etc.
-* **zsh** better shell for everyday use
-* **ranger** terminal file manager
+* **zsh** with oh-my-zsh as the everyday shell (bash is configured as well)
+* **ranger** terminal file manager with image previews
 * **profile_manager** and **epigen** for switching between machine-specific configurations (profiles within dotfiles)
   * all-in-one configuration, no git branching, no more cherrypicking
   * sharing configs between multiple users
   * sharing configs between different machines
   * seamless switching of colorschemes
 
-To clone and install everything run following code. **BEWARE**, running this will **DELETE** your current .i3, tmux, vim, etc. dotfiles.
+## Installation
+
+To clone and install everything, run the following code. **BEWARE**, running this will **OVERWRITE** your current i3, tmux, neovim, urxvt, etc. dotfiles.
 ```bash
-cd /tmp
-echo "mkdir -p ~/git
+mkdir -p ~/git
 cd ~/git
 sudo apt-get -y install git
-git clone https://github.com/klaxalk/linux-setup.git
+git clone https://github.com/klaxalk/linux-setup.git --branch 24.04
 cd linux-setup
-./install.sh" > run.sh && source run.sh
+./install.sh
 ```
-**Calling install.sh repeatedly** will not cause acumulation of code in your .bashrc, so feel free to update your configuration by rerunning it.
 
-# How to? -> [wiki](https://github.com/klaxalk/linux-setup/wiki)
+The installer asks before installing each application (the default is *yes* after 10 s).
+Pass `--unattended` to accept all defaults without asking.
 
-Refer to the project's [wiki](https://github.com/klaxalk/linux-setup/wiki) (work in progress).
+**Calling install.sh repeatedly** will not cause accumulation of code in your .bashrc, so feel free to update your configuration by rerunning it.
+
+A test image can be built with Docker: `docker build . --file Dockerfile` (it runs `./install.sh --unattended --docker`, which skips the graphical applications).
+
+## Documentation
+
+* [wiki](https://github.com/klaxalk/linux-setup/wiki): how to use the setup (keybindings, workflows)
+* [docs/](docs/): how the repository works (installation internals, profiles, adding new applications)
 
 # Credits
 
@@ -62,11 +69,10 @@ I thank the following sources for inspiration:
 
 # Troubleshooting
 
-It is possible and probable that after you update using ```git pull```, something might not work anymore.
+It is possible and probable that after you update using `git pull`, something might not work anymore.
 This usually happens due to new programs, plugins, and dependencies that might not be satisfied anymore.
 I suggest re-running **install.sh**, after each update.
 
 # Disclaimer
 
-This software is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-See the GNU General Public License for more details.
+This software is distributed under the MIT License (see [LICENSE](LICENSE)) in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
