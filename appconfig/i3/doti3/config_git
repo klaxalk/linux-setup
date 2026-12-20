@@ -643,6 +643,9 @@ exec ~/.monitor.sh
 # enables transparency
 exec --no-startup-id compton -f -D 3 --backend glx --paint-on-overlay --vsync opengl-swc # EPIGEN_DEL_LINE_PETR
 
+# sound-card control
+exec --no-startup-id indicator-sound-switcher
+
 # #}
 
 # #{ window-specific settings
