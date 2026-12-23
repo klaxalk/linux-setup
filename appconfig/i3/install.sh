@@ -6,27 +6,14 @@ if ask "Install i3?" y; then
 
   sudo apt-get -y install i3-wm i3lock rofi libx11-dev
 
+  # i3 needs the X server, the Ubuntu 26.04 desktop (GDM, Wayland) comes without it
+  sudo apt-get -y install xserver-xorg
+
   # build dependencies of i3blocks, light and xkblayout-state (compiled from the submodules below)
   sudo apt-get -y install build-essential autoconf automake libtool pkg-config
 
   # required for i3-layout-manager
   sudo apt-get -y install jq xdotool libx11-dev x11-xserver-utils indent libanyevent-i3-perl
-
-  if [ "$unattended" == "0" ]; # if running interactively
-  then
-    # install graphical X11 graphical backend with lightdm loading screen
-    echo ""
-    echo "-----------------------------------------------------------------"
-    echo "Installing lightdm login manager. It might require manual action."
-    echo "-----------------------------------------------------------------"
-    echo "If so, please select \"lightdm\", after hitting Enter"
-    echo ""
-    echo "Waiting for Enter..."
-    echo ""
-    read
-  fi
-
-  sudo apt-get -y install lightdm
 
   echo "Compiling i3blocks from source"
 
