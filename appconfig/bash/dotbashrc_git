@@ -26,15 +26,14 @@ esac
 # fzf
 [ -f ~/.config/fzf/fzf.bash ] && source ~/.config/fzf/fzf.bash
 
-# running new tmux (or attaching) with session name derived from parent bash pid
+# running new tmux (or attaching) with session name derived from the PID of this bash
 runTmux() {
 
   SESSION_NAME="T$BASHPID"
 
   # try to find session with the correct session id (based on the bashs PID)
-  EXISTING_SESSION=`$TMUX_BIN ls 2> /dev/null | grep "$SESSION_NAME" | wc -l`
-
-  if [ "$EXISTING_SESSION" -gt "0" ]; then
+  # ("=" makes tmux match the name exactly, not just its prefix)
+  if $TMUX_BIN has-session -t "=$SESSION_NAME" 2> /dev/null; then
 
     # if such session exists, attach to it
     $TMUX_BIN -2 attach-session -t "$SESSION_NAME"
@@ -64,7 +63,7 @@ runTmux() {
 if [ ! -z "$INTERACTIVE_SHELL" ]; then # when loaded interactively
   _trap_exit() {
     pwd >> /tmp/tmux_restore_path.txt
-    forceKillTmuxSession "T$BASHPID"
+    forceKillTmuxSession "=T$BASHPID"
   }
   trap _trap_exit EXIT
 fi
@@ -80,8 +79,7 @@ runVim() {
     SESSION_NAME="T$BASHPID"
 
     # if there is a tmux session with the same name as the current bashpid
-    num=`$TMUX_BIN ls 2> /dev/null | grep "$SESSION_NAME" | wc -l`
-    if [ "$num" -gt "0" ]; then
+    if $TMUX_BIN has-session -t "=$SESSION_NAME" 2> /dev/null; then
 
       ID=`$TMUX_BIN new-window -t "$SESSION_NAME" -a -P`
       sleep 1.0
