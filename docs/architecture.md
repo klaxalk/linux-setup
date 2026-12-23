@@ -43,6 +43,7 @@ linux-setup/
 | `zsh` | zsh, oh-my-zsh, syntax highlighting, `~/.zshrc` template | not in Docker |
 | `vimiv` | vimiv image viewer (GTK), built from the submodule into a venv in `/opt/vimiv` | not in Docker |
 | `docker` | Docker engine, buildx and compose (Ubuntu packages), adds the user to the `docker` group | not in Docker |
+| `nix` | Nix with flakes enabled (Ubuntu packages), adds the user to the `nix-users` group | not in Docker |
 | `grub-customizer`, `pdfpc`, `multimedia`, `zathura`, `latex`, `keyboard` | desktop extras | not in Docker |
 | `bash` | `dotbashrc_git`, sourced from `~/.bashrc` | via `install.sh` directly |
 | `firefox`, `papis`, `picom`, `clangd` | configs or installers not called from `install.sh` | manual |

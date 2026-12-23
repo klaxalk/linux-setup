@@ -103,6 +103,9 @@ bash $APPCONFIG_PATH/gitman/install.sh $subinstall_params
 # install DOCKER
 ! $docker && bash $APPCONFIG_PATH/docker/install.sh $subinstall_params
 
+# install NIX
+! $docker && bash $APPCONFIG_PATH/nix/install.sh $subinstall_params
+
 # setup modified keyboard rules
 ! $docker && bash $APPCONFIG_PATH/keyboard/install.sh $subinstall_params
 

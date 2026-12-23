@@ -13,6 +13,11 @@ export EDITOR="/usr/bin/nvim --cmd 'let g:user_mode=1'"
 
 export TMUX_BIN=/usr/bin/tmux
 
+# programs installed by "nix profile" (the Ubuntu package doesn't add them to PATH)
+if [ -d /nix ] && [[ ":$PATH:" != *":$HOME/.nix-profile/bin:"* ]]; then
+  export PATH="$HOME/.nix-profile/bin:$PATH"
+fi
+
 ## --------------------------------------------------------------
 ## |                general aliases and functions               |
 ## --------------------------------------------------------------
