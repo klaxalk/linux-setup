@@ -36,7 +36,7 @@ $docker && git submodule update --init --recursive --recommend-shallow
 ! $docker && git submodule update --init --recursive
 
 # essentials
-sudo apt-get -y install git tig cmake cmake-curses-gui build-essential automake autoconf autogen libncurses-dev libc++-dev pkg-config libtool net-tools openssh-server nmap
+sudo apt-get -y install git curl tig cmake cmake-curses-gui build-essential automake autoconf autogen libncurses-dev libc++-dev pkg-config libtool net-tools openssh-server nmap
 
 # other stuff
 sudo apt-get -y install ruby tree xclip xsel blueman xvfb gparted espeak ncdu pavucontrol
