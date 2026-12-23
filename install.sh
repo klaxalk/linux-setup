@@ -35,13 +35,11 @@ cd $MY_PATH
 $docker && git submodule update --init --recursive --recommend-shallow
 ! $docker && git submodule update --init --recursive
 
-arch=`uname -i`
-
 # essentials
-sudo apt-get -y install git tig cmake cmake-curses-gui build-essential automake autoconf autogen libncurses5-dev libc++-dev pkg-config libtool net-tools openssh-server nmap
+sudo apt-get -y install git tig cmake cmake-curses-gui build-essential automake autoconf autogen libncurses-dev libc++-dev pkg-config libtool net-tools openssh-server nmap
 
 # other stuff
-sudo apt-get -y install ruby gem tree xclip xsel blueman xvfb gparted espeak ncdu pavucontrol
+sudo apt-get -y install ruby tree xclip xsel blueman xvfb gparted espeak ncdu pavucontrol
 
 if [ "$unattended" == "0" ]
 then
@@ -65,6 +63,9 @@ bash $APPCONFIG_PATH/htop-vim/install.sh $subinstall_params
 
 # install VIM-STREAM
 bash $APPCONFIG_PATH/vim-stream/install.sh $subinstall_params
+
+# install GITMAN
+bash $APPCONFIG_PATH/gitman/install.sh $subinstall_params
 
 # install Silver Searcher (ag)
 ! $docker && bash $APPCONFIG_PATH/silver_searcher/install.sh $subinstall_params

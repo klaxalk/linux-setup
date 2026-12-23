@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Install scripts and dotfiles for klaxalk's Ubuntu work environment (i3, tmux, neovim, zsh, urxvt, ranger, ...).
-The active branch is `24.04` (Ubuntu 24.04). `master` is the older 20.04 line.
+The active branch is `24.04`; it supports **both Ubuntu 24.04 and 26.04**. `master` is the older 20.04 line.
 
 More detail lives in `docs/`:
 - `docs/architecture.md`: repo layout and how the pieces fit together
@@ -33,6 +33,8 @@ User-facing usage notes (keybindings, workflows) are in `wiki/`.
 - **Docker mode** (`--docker`) skips GUI apps (i3, urxvt, fonts, zsh, latex, ...). Anything needing X or a display goes behind `! $docker &&` in `install.sh`.
 - Paths in configs use `$GIT_PATH/linux-setup/...`; `GIT_PATH` is the parent directory of the repo (normally `~/git`), exported into `~/.bashrc` by `install.sh`.
 - Shell scripts are bash with `set -e` and the standard `trap ... ERR` header (for installers, `lib.sh` sets both).
+- **Keep both Ubuntu 24.04 and 26.04 working.** Only use apt packages that exist under the same name on both (check with `apt-cache policy` in `ubuntu:24.04` and `ubuntu:26.04` containers). Avoid virtual/transitional names (`libncurses5-dev`, `pdfpc`) and packages gone from 26.04 (`libpcre3-dev`). If a release really needs different handling, branch on `$UBUNTU_VERSION` from `lib.sh`. 26.04 ships Rust coreutils (`uname -i` prints `unknown`), sudo-rs, GCC 15 (C23 by default) and CMake 4, so builds from submodules need checking there too.
+- **Installers install their own build dependencies.** Each per-app installer must work when run alone, without relying on packages that `install.sh` or another installer adds.
 
 ## Known quirks (don't "fix" silently, mention them)
 
@@ -43,6 +45,6 @@ User-facing usage notes (keybindings, workflows) are in `wiki/`.
 There is no test suite. Ways to check a change:
 - `bash -n path/to/script.sh` for syntax; `shellcheck` if installed.
 - `./deploy_configs.sh` regenerates profile-managed files from `*_git` sources; check the result with `git status` (generated files should stay ignored).
-- Full run in a container: `docker build . --file Dockerfile` (note: the Dockerfile clones the `24.04` branch from GitHub, so it tests what is pushed, not local changes).
+- Full run in a container: `docker build . --build-arg UBUNTU_VERSION=26.04` (or `24.04`, the default). The Dockerfile copies the local working tree, so it tests uncommitted changes. It uses `--docker`, which skips the GUI apps; to test those too, run `./install.sh --unattended` in a plain `ubuntu:<version>` container with the repo copied in.
 
 Don't run `install.sh` on the user's machine without asking: it calls `sudo apt-get`, disables apt-daily services and edits `~/.bashrc`.

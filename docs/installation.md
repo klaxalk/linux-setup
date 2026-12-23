@@ -2,6 +2,8 @@
 
 ## Quick start
 
+Works on Ubuntu 24.04 and 26.04 (same branch).
+
 ```bash
 mkdir -p ~/git && cd ~/git
 sudo apt-get -y install git
@@ -20,6 +22,7 @@ In order:
 
 1. `apt-get update`, then initialises all submodules.
 2. Installs base packages (build tools, git, tig, cmake, ssh server, xclip, ...).
+   Every per-app installer also installs its own build dependencies, so each one works when run on its own.
 3. Runs each `appconfig/<app>/install.sh` (list in [architecture.md](architecture.md)). Each one asks `Install <app>? [y/n]` and takes the default after 10 seconds or on Enter. The default is `y`, except for `latex` and `multimedia`. Without a terminal (e.g. piped or in CI) the defaults are used without asking.
 4. Removes the "if not running interactively, return" block from `~/.bashrc`, so the setup also loads in non-interactive shells.
 5. Appends to `~/.bashrc`, only if not already present:
@@ -54,11 +57,12 @@ Every `appconfig/<app>/install.sh` can be run on its own, e.g. after changing on
 ## Docker image
 
 ```bash
-docker build . --file Dockerfile --tag linux-setup:24.04
-docker run -it linux-setup:24.04
+docker build . --build-arg UBUNTU_VERSION=24.04 --tag linux-setup:24.04
+docker build . --build-arg UBUNTU_VERSION=26.04 --tag linux-setup:26.04
+docker run -it linux-setup:26.04
 ```
 
-The image is based on `ubuntu:24.04`, clones the `24.04` branch from GitHub into `/opt/klaxalk/git/linux-setup` and runs `./install.sh --unattended --docker`. It sets `XDG_CONFIG_HOME=/opt` and `NVIM_APPNAME=nvim-config`. Nothing builds or publishes it automatically.
+The image is based on `ubuntu:$UBUNTU_VERSION` (default `24.04`), copies the local working tree (build context, including `.git` and the checked-out submodules) into `/opt/klaxalk/git/linux-setup` and runs `./install.sh --unattended --docker`. It sets `XDG_CONFIG_HOME=/opt` and `NVIM_APPNAME=nvim-config`. Nothing builds or publishes it automatically.
 
 ## After installing
 

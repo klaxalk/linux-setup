@@ -4,14 +4,14 @@ source "$(dirname "$0")/../lib.sh" "$@"
 
 if ask "Install vimiv?" y; then
 
-  # vimiv (GTK 3) is not packaged for Ubuntu 24.04, build it from the submodule
+  # vimiv (GTK 3) is not packaged for Ubuntu 24.04 nor 26.04, build it from the submodule
   # python3-gi and gir1.2-gtk-3.0 provide the GTK bindings, gcc and python3-dev build its C extension
   sudo apt-get -y install python3-venv python3-dev python3-gi gir1.2-gtk-3.0 gcc
 
   VIMIV_SRC=$APP_PATH/../../submodules/vimiv
   VIMIV_VENV=/opt/vimiv
 
-  # Ubuntu 24.04 does not allow pip to install into the system python (PEP 668),
+  # Ubuntu (since 24.04) does not allow pip to install into the system python (PEP 668),
   # so vimiv gets its own venv; --system-site-packages lets it use the apt-installed python3-gi
   [ ! -e $VIMIV_VENV/bin/pip ] && sudo python3 -m venv --system-site-packages $VIMIV_VENV
 

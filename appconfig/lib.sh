@@ -12,6 +12,7 @@
 #   unattended         1 when called with --unattended, else 0
 #   subinstall_params  "--unattended" when unattended, for calling other installers
 #   ask QUESTION y|n   prompt; returns 0 for yes, 1 for no
+#   UBUNTU_VERSION     release of the running system, e.g. 24.04 or 26.04 (empty if unknown)
 
 # variables set here are used by the installers that source this file
 # shellcheck disable=SC2034,SC2154
@@ -33,6 +34,9 @@ for param in "$@"; do
     subinstall_params="--unattended"
   fi
 done
+
+# the repo supports Ubuntu 24.04 and 26.04; branch on this only when package names differ
+UBUNTU_VERSION="$(. /etc/os-release 2>/dev/null && echo "$VERSION_ID")"
 
 ASK_TIMEOUT=10
 

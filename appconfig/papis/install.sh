@@ -4,7 +4,8 @@ source "$(dirname "$0")/../lib.sh" "$@"
 
 if ask "Install papis?" y; then
 
-  # pipx may already be installed some other way (e.g. pip --user)
+  # pipx may already be installed some other way (e.g. pip --user, see appconfig/python)
+  export PATH="$HOME/.local/bin:$PATH"
   command -v pipx > /dev/null || sudo apt-get -y install pipx
 
   PAPIS_SRC=$APP_PATH/../../submodules/papis

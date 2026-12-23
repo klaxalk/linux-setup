@@ -4,7 +4,8 @@ source "$(dirname "$0")/../lib.sh" "$@"
 
 if ask "Install pdfpc?" y; then
 
-  sudo apt-get -y install pdfpc
+  # 'pdfpc' is only a virtual package, the real one is pdf-presenter-console
+  sudo apt-get -y install pdf-presenter-console
 
   ## | ----------------- old manual compilation ----------------- |
 

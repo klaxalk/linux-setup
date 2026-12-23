@@ -6,6 +6,9 @@ if ask "Install i3?" y; then
 
   sudo apt-get -y install i3-wm i3lock rofi libx11-dev
 
+  # build dependencies of i3blocks, light and xkblayout-state (compiled from the submodules below)
+  sudo apt-get -y install build-essential autoconf automake libtool pkg-config
+
   # required for i3-layout-manager
   sudo apt-get -y install jq xdotool libx11-dev x11-xserver-utils indent libanyevent-i3-perl
 
@@ -42,7 +45,7 @@ if ask "Install i3?" y; then
   sudo apt-get -y install sysstat
 
   # for brightness and volume control
-  sudo apt-get -y install alsa-utils pulseaudio feh arandr
+  sudo apt-get -y install alsa-utils pulseaudio-utils feh arandr
 
   # for setting up desktop wallpaper
   sudo apt-get -y install feh

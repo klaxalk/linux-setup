@@ -5,7 +5,7 @@
 This repo contains settings of klaxalk's Linux work environment.
 
 It could be summarized as follows:
-* **Ubuntu 24.04**
+* **Ubuntu 24.04** and **Ubuntu 26.04** (the same branch works on both)
 * **i3** tiling window manager with i3blocks status bar, rofi launcher and vim-like controls
   * **i3-layout-manager** for saving and loading window layouts
   * **picom** compositor
@@ -46,7 +46,7 @@ Pass `--unattended` to accept all defaults without asking.
 
 **Calling install.sh repeatedly** will not cause accumulation of code in your .bashrc, so feel free to update your configuration by rerunning it.
 
-A test image can be built with Docker: `docker build . --file Dockerfile` (it runs `./install.sh --unattended --docker`, which skips the graphical applications).
+A test image can be built with Docker from the local working tree: `docker build . --build-arg UBUNTU_VERSION=26.04` (or `24.04`, the default). It runs `./install.sh --unattended --docker`, which skips the graphical applications.
 
 ## Documentation
 

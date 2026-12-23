@@ -1,6 +1,6 @@
 # Architecture
 
-This repo is a single place for the configuration of an Ubuntu 24.04 desktop: what packages to install, the dotfiles for each tool, and helper scripts. It is shared between several users and machines; per-user and per-machine differences live inside the files as *profiles* (see [profiles.md](profiles.md)), not on separate git branches.
+This repo is a single place for the configuration of an Ubuntu desktop, supporting both 24.04 and 26.04 from the same branch: what packages to install, the dotfiles for each tool, and helper scripts. It is shared between several users and machines; per-user and per-machine differences live inside the files as *profiles* (see [profiles.md](profiles.md)), not on separate git branches.
 
 ## Directory layout
 
@@ -34,8 +34,9 @@ linux-setup/
 | `tmux` | tmux, tmuxinator, `RUN_TMUX` switch in `.bashrc` | always |
 | `ranger` | ranger file manager config | always |
 | `htop-vim` | htop with vim keys (from submodule) | always |
+| `gitman` | gitman (via pipx) | always |
 | `vim-stream` | `vims` stream editor (from submodule) | always |
-| `silver_searcher` | `ag`, `~/.ignore` | not in Docker |
+| `silver_searcher` | `ag` (apt `silversearcher-ag`), `~/.ignore` | not in Docker |
 | `urxvt` | urxvt terminal, `~/.Xresources`, perl extensions | not in Docker |
 | `fonts-powerline` | patched powerline fonts | not in Docker |
 | `i3` | i3, i3blocks, rofi, picom/compton, status scripts | not in Docker |
@@ -43,7 +44,7 @@ linux-setup/
 | `vimiv` | vimiv image viewer (GTK), built from the submodule into a venv in `/opt/vimiv` | not in Docker |
 | `grub-customizer`, `pdfpc`, `multimedia`, `zathura`, `latex`, `keyboard` | desktop extras | not in Docker |
 | `bash` | `dotbashrc_git`, sourced from `~/.bashrc` | via `install.sh` directly |
-| `firefox`, `gitman`, `papis`, `picom`, `clangd` | configs or installers not called from `install.sh` | manual |
+| `firefox`, `papis`, `picom`, `clangd` | configs or installers not called from `install.sh` | manual |
 
 ## How the shell is wired up
 
@@ -66,4 +67,8 @@ Environment variables the setup relies on:
 
 ## CI and Docker
 
-There is no CI on this branch (no GitHub Actions workflows). The `Dockerfile` is for building a test image by hand: it clones the `24.04` branch from GitHub and runs `./install.sh --unattended --docker`, so it tests what is pushed rather than the local working tree.
+There is no CI on this branch (no GitHub Actions workflows). The `Dockerfile` is for building a test image by hand: it takes `--build-arg UBUNTU_VERSION=24.04|26.04`, copies the local working tree and runs `./install.sh --unattended --docker`.
+
+## Ubuntu versions
+
+The same branch supports Ubuntu 24.04 and 26.04. Installers use only package names that exist on both; `appconfig/lib.sh` exports `UBUNTU_VERSION` (e.g. `26.04`) for the rare case where a release needs different handling. Differences that matter on 26.04: no `libpcre3-dev` (so `ag` comes from apt instead of the submodule), Rust coreutils (`uname -i` prints `unknown`), sudo-rs, GCC 15 and CMake 4.
